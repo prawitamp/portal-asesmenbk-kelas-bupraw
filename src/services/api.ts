@@ -45,7 +45,7 @@ export async function verifyStudentLogin(nisn: string): Promise<AuthSuccessPaylo
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ nisn: cleanNisn }),
+      body: JSON.stringify({ nis: cleanNisn }),
     });
 
     const contentType = response.headers.get('content-type') || '';
@@ -57,7 +57,7 @@ export async function verifyStudentLogin(nisn: string): Promise<AuthSuccessPaylo
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || 'Data NISN belum sesuai. Silakan periksa kembali NISN Anda.');
+      throw new Error(data.error || 'NIS belum sesuai. Silakan periksa kembali NIS Anda.');
     }
 
     return data as AuthSuccessPayload;

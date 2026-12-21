@@ -77,7 +77,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (remaining <= 0) {
         clearInterval(interval);
         logout();
-        setError('Sesi Anda telah kedaluwarsa demi keamanan. Silakan masukkan NISN kembali.');
+        setError('Sesi Anda telah kedaluwarsa demi keamanan. Silakan masukkan NIS kembali.');
       } else {
         setSessionRemainingSeconds(remaining);
       }
@@ -112,7 +112,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         // ignore
       }
     } catch (err: any) {
-      setError(err.message || 'Terjadi kesalahan saat verifikasi NISN.');
+      setError(err.message || 'Terjadi kesalahan saat verifikasi NIS.');
       throw err;
     } finally {
       setIsLoading(false);

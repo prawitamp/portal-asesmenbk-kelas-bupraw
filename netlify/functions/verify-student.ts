@@ -3,7 +3,7 @@ import { getServerSupabase } from './utils/supabase.js';
 import { createSessionToken } from './utils/auth.js';
 import { checkRateLimit, recordFailedAttempt, resetRateLimit } from './utils/rate-limit.js';
 
-const GENERIC_AUTH_ERROR = 'Data NISN belum sesuai atau belum terdaftar. Silakan periksa kembali NISN Anda atau hubungi Guru BK.';
+const GENERIC_AUTH_ERROR = 'NIS belum sesuai atau belum terdaftar. Silakan periksa kembali NIS Anda atau hubungi Guru BK.';
 const RATE_LIMIT_ERROR = 'Untuk keamanan, silakan tunggu beberapa saat sebelum mencoba kembali.';
 
 const CORS_HEADERS = {
@@ -47,9 +47,9 @@ export const handler: Handler = async (event: HandlerEvent) => {
 
   try {
     const body = JSON.parse(event.body || '{}');
-    const rawNisn = typeof body.nisn === 'string' ? body.nisn.trim() : '';
+    const rawNisn = typeof body.nis === 'string' ? body.nis.trim() : '';
 
-    if (!rawNisn || !/^\d{4,12}$/.test(rawNisn)) {
+    if (!rawNisn || !/^\d{8}$/.test(rawNisn)) {
       recordFailedAttempt(clientIp);
       return {
         statusCode: 400,
@@ -71,11 +71,11 @@ export const handler: Handler = async (event: HandlerEvent) => {
       };
     }
 
-    // 2. Fetch student by NISN (only active students)
+    // 2. Fetch student by NIS (only active students)
     const { data: student, error: studentErr } = await supabase
       .from('students')
-      .select('id, nisn, full_name, class_name, school_year, is_active')
-      .eq('nisn', rawNisn)
+      .select('id, nis, full_name, class_name, school_year, is_active')
+      .eq('nis', rawNisn)
       .eq('is_active', true)
       .maybeSingle();
 

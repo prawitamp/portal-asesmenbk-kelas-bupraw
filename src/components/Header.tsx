@@ -25,7 +25,7 @@ export const Header: React.FC<HeaderProps> = ({ onLogout, showLogout }) => {
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium">
-              Bimbingan Bu Praw (7E, 7F, 9E, 9F, 9G, 9H) • T.A. 2026/2027
+              BK Karir Kelas 9 • T.A. 2026/2027
             </p>
           </div>
         </div>

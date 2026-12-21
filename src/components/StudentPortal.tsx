@@ -2,7 +2,7 @@ import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { AssessmentCard } from './AssessmentCard';
 import { Alert } from './Alert';
-import { LogOut, Calendar, GraduationCap, ShieldAlert, Sparkles, Clock } from 'lucide-react';
+import { Download, Calculator, LogOut, Calendar, GraduationCap, ShieldAlert, Sparkles, Clock } from 'lucide-react';
 
 export const StudentPortal: React.FC = () => {
   const {
@@ -17,6 +17,12 @@ export const StudentPortal: React.FC = () => {
   } = useAuth();
 
   if (!student) return null;
+
+  // Template rekap nilai (khusus kelas 9): 9A-9D -> Bu Awit, selain itu -> Bu Prawita
+  const isGrade9 = student.className.startsWith('9');
+  const rekapFile = /^9[A-D]/i.test(student.className)
+    ? 'Template_Rekap_Nilai_Rapor_Smt_1-5_Awit_9A-9D.pdf'
+    : 'Template_Rekap_Nilai_Rapor_Smt_1-5_Prawita_9E-9H.pdf';
 
   // Format session minutes and seconds
   const minutes = Math.floor(sessionRemainingSeconds / 60);
@@ -85,7 +91,7 @@ export const StudentPortal: React.FC = () => {
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-            Daftar Dokumen Asesmen (7 Jenis)
+            Daftar Dokumen ({assessments.length + (isGrade9 ? 1 : 0)} Jenis)
           </h2>
           <span className="text-xs text-slate-400 font-medium">
             Format: PDF Pribadi
@@ -101,6 +107,28 @@ export const StudentPortal: React.FC = () => {
               isDownloading={downloadingSlug === assessment.slug}
             />
           ))}
+          {isGrade9 && (
+            <div className="flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-teal-300 hover:shadow-card transition-all">
+              <div className="flex items-center gap-3.5 sm:gap-4 pr-3">
+                <div className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 bg-slate-100/80">
+                  <Calculator className="w-5 h-5 text-teal-600" />
+                </div>
+                <div>
+                  <h2 className="text-sm sm:text-base font-bold text-slate-800 tracking-tight leading-snug">Rekap Nilai Rapor</h2>
+                  <p className="text-xs text-slate-500 mt-0.5">Template tabel nilai Semester 1–5 • isi manual setelah dicetak</p>
+                </div>
+              </div>
+              <a
+                href={`/templates/${rekapFile}`}
+                download
+                className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-soft hover:shadow-md transition-all"
+                aria-label="Unduh template Rekap Nilai Rapor"
+              >
+                <Download className="w-4 h-4" />
+                <span>Unduh</span>
+              </a>
+            </div>
+          )}
         </div>
       </div>
 

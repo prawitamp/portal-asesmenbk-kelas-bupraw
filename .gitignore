@@ -34,3 +34,16 @@ credentials_export_*.csv
 credentials_export_*.json
 Data Asesmen Siswa*
 *.pdf
+
+# Data NIS siswa (rahasia login)
+scripts/private/
+*.xlsx
+!public/templates/*.pdf
+
+# Data sensitif BDI (nama siswa + catatan): jangan ke GitHub
+scripts/bdi_*_summary.json
+scripts/Ringkasan_*.html
+scripts/generate_bdi_pdf_*.py
+scripts/parse_bdi_*.py
+scripts/analyze_bdi_*.ts
+Ringkasan_Analisis_BDI_*.pdf

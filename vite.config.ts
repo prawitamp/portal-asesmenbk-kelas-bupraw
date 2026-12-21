@@ -42,13 +42,19 @@ export default defineConfig({
             req.on('end', () => {
               try {
                 const parsed = JSON.parse(body || '{}');
-                const rawNisn = (parsed.nisn || '').trim();
+                const rawNisn = (parsed.nis || parsed.nisn || '').trim();
 
                 // Read real student NISN mapping and seed
+                // Peta NIS (login) dari data privat sekolah; NIS ganda dilewati
                 let realNisnMap: Record<string, string> = {};
-                const nisnJsonPath = path.join(process.cwd(), 'src/data/realStudentNisn.json');
-                if (fs.existsSync(nisnJsonPath)) {
-                  realNisnMap = JSON.parse(fs.readFileSync(nisnJsonPath, 'utf8'));
+                const nisJsonPath = path.join(process.cwd(), 'scripts/private/nis_siswa_smp7.json');
+                if (fs.existsSync(nisJsonPath)) {
+                  const rows: any[] = JSON.parse(fs.readFileSync(nisJsonPath, 'utf8'));
+                  const count: Record<string, number> = {};
+                  rows.forEach(r => { if (r.C) count[r.C] = (count[r.C] || 0) + 1; });
+                  rows.forEach(r => {
+                    if (r.C && r.D && count[r.C] === 1) realNisnMap[`${r.B}:${String(r.D).toUpperCase()}`] = String(r.C).trim();
+                  });
                 }
 
                 const baseDir = path.join(process.cwd(), 'Data Asesmen Siswa 7E 7F 9E 9F 9G 9H 2026-2027');
@@ -84,7 +90,7 @@ export default defineConfig({
 
                 if (!matchedStudent) {
                   res.writeHead(401, { 'Content-Type': 'application/json' });
-                  res.end(JSON.stringify({ error: 'Data NISN belum sesuai atau belum terdaftar. Silakan periksa kembali nomor NISN Anda.' }));
+                  res.end(JSON.stringify({ error: 'NIS belum sesuai atau belum terdaftar. Silakan periksa kembali NIS Anda.' }));
                   return;
                 }
 

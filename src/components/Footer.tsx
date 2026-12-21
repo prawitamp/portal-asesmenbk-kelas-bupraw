@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
           <span>Data hasil asesmen bersifat pribadi dan hanya dapat diakses oleh siswa yang bersangkutan.</span>
         </div>
         <p className="text-slate-400 text-[11px]">
-          © 2026/2027 Layanan Bimbingan dan Konseling Bu Praw (Kelas 7E, 7F, 9E, 9F, 9G, 9H) • Portal Hasil Asesmen Siswa
+          © 2026/2027 Layanan BK Karir (Kelas 9) • Portal Hasil Asesmen Siswa
         </p>
       </div>
     </footer>

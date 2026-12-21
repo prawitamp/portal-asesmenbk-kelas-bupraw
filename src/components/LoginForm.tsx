@@ -36,14 +36,14 @@ export const LoginForm: React.FC = () => {
           {/* Custom Bu Praw Guidance Badge & Announcement */}
           <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80 text-xs font-bold">
             <HeartHandshake className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-            <span>Khusus Siswa Bimbingan Bu Praw</span>
+            <span>Layanan Bimbingan Karir</span>
           </div>
 
           <p className="text-xs sm:text-[13px] text-slate-500 mt-2 font-medium leading-relaxed">
-            Kelas <span className="font-bold text-slate-700">7E, 7F, 9E, 9F, 9G, 9H</span> • Tahun Ajaran <span className="font-bold text-slate-700">2026/2027</span>
+            <span className="font-bold text-slate-700">BK Karir Kelas 9</span> • Tahun Ajaran <span className="font-bold text-slate-700">2026/2027</span>
           </p>
           <p className="text-xs text-slate-400 mt-1">
-            Masukkan NISN kamu untuk melihat dan mengunduh hasil asesmen secara aman.
+            Masukkan NIS kamu untuk melihat dan mengunduh hasil asesmen secara aman.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export const LoginForm: React.FC = () => {
           {/* NISN Input */}
           <div>
             <label htmlFor="nisn" className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              Nomor Induk Siswa Nasional (NISN)
+              Nomor Induk Siswa (NIS)
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -70,7 +70,7 @@ export const LoginForm: React.FC = () => {
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]*"
-                maxLength={12}
+                maxLength={8}
                 required
                 autoFocus
                 value={nisn}
@@ -78,12 +78,12 @@ export const LoginForm: React.FC = () => {
                   setNisn(e.target.value);
                   if (error) clearError();
                 }}
-                placeholder="Contoh: 0114257880"
+                placeholder="Contoh: 24257224"
                 className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all placeholder:text-slate-400 font-mono tracking-wide"
               />
             </div>
             <p className="text-[11px] text-slate-400 mt-1 pl-1">
-              Gunakan 10 digit nomor NISN resmi yang terdaftar di sekolah.
+              Gunakan 8 digit NIS (nomor induk di absen/kartu siswa).
             </p>
           </div>
 
@@ -96,7 +96,7 @@ export const LoginForm: React.FC = () => {
             {isLoading ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin text-white" />
-                <span>Memverifikasi NISN...</span>
+                <span>Memverifikasi NIS...</span>
               </>
             ) : (
               <>

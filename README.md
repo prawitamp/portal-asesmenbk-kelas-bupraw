@@ -1,6 +1,6 @@
 # Portal Hasil Asesmen Siswa BK 2026/2027
 
-Aplikasi web **Portal Hasil Asesmen BK** untuk Layanan Bimbingan & Konseling Bu Praw (Kelas 7E, 7F, 9E, 9F, 9G, 9H).
+Aplikasi web **Portal Hasil Asesmen BK** untuk Layanan BK Karir (Kelas 9).
 
 ## 🚀 Fitur Utama
 - **Akses Siswa Mandiri & Aman**: Siswa masuk hanya menggunakan NISN resmi mereka masing-masing.
