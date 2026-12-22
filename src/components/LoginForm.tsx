@@ -78,7 +78,7 @@ export const LoginForm: React.FC = () => {
                   setNisn(e.target.value);
                   if (error) clearError();
                 }}
-                placeholder="Contoh: 24257224"
+                placeholder="Contoh: 24251234"
                 className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all placeholder:text-slate-400 font-mono tracking-wide"
               />
             </div>
