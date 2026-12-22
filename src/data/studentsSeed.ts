@@ -269,6 +269,5 @@ export const ASSESSMENT_TYPES_SEED = [
   { slug: 'kecerdasan-majemuk', name: 'Kecerdasan Majemuk', filename: 'kecerdasan-majemuk.pdf', sortOrder: 3 },
   { slug: 'minat-bakat', name: 'Minat Bakat', filename: 'minat-bakat.pdf', sortOrder: 4 },
   { slug: 'jenis-kepribadian', name: 'Jenis Kepribadian', filename: 'jenis-kepribadian.pdf', sortOrder: 5 },
-  { slug: 'kartu-sosiometri', name: 'Kartu Sosiometri', filename: 'kartu-sosiometri.pdf', sortOrder: 6 },
-  { slug: 'laporan-bdi', name: 'Laporan BDI', filename: 'laporan-bdi.pdf', sortOrder: 7 },
+  { slug: 'laporan-bdi', name: 'Laporan BDI', filename: 'laporan-bdi.pdf', sortOrder: 6 },
 ] as const;

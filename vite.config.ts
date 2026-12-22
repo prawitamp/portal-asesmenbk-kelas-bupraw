@@ -3,15 +3,14 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 
-// 7 official assessment types
+// 6 official assessment types
 const ASSESSMENT_TYPES = [
   { slug: 'biodata-siswa', name: 'Biodata Siswa', filename: 'biodata-siswa.pdf', sortOrder: 1 },
   { slug: 'gaya-belajar', name: 'Gaya Belajar', filename: 'gaya-belajar.pdf', sortOrder: 2 },
   { slug: 'kecerdasan-majemuk', name: 'Kecerdasan Majemuk', filename: 'kecerdasan-majemuk.pdf', sortOrder: 3 },
   { slug: 'minat-bakat', name: 'Minat Bakat', filename: 'minat-bakat.pdf', sortOrder: 4 },
   { slug: 'jenis-kepribadian', name: 'Jenis Kepribadian', filename: 'jenis-kepribadian.pdf', sortOrder: 5 },
-  { slug: 'kartu-sosiometri', name: 'Kartu Sosiometri', filename: 'kartu-sosiometri.pdf', sortOrder: 6 },
-  { slug: 'laporan-bdi', name: 'Laporan BDI', filename: 'laporan-bdi.pdf', sortOrder: 7 },
+  { slug: 'laporan-bdi', name: 'Laporan BDI', filename: 'laporan-bdi.pdf', sortOrder: 6 },
 ];
 
 function resolveSlug(fileName: string): string | null {
@@ -21,7 +20,6 @@ function resolveSlug(fileName: string): string | null {
   if (lower.includes('kecerdasan-majemuk') || lower.includes('kecerdasan majemuk') || lower.includes('kecerdasan')) return 'kecerdasan-majemuk';
   if (lower.includes('minat-bakat') || lower.includes('minat bakat') || lower.includes('minat')) return 'minat-bakat';
   if (lower.includes('jenis-kepribadian') || lower.includes('jenis kepribadian') || lower.includes('kepribadian')) return 'jenis-kepribadian';
-  if (lower.includes('sosiometri')) return 'kartu-sosiometri';
   if (lower.includes('bdi') || lower.includes('laporan-bdi')) return 'laporan-bdi';
   return null;
 }

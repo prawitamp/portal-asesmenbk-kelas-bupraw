@@ -38,9 +38,6 @@ export function resolveAssessmentSlug(fileName: string): string | null {
   if (lower.includes('jenis-kepribadian') || lower.includes('jenis kepribadian') || lower.includes('kepribadian')) {
     return 'jenis-kepribadian';
   }
-  if (lower.includes('sosiometri')) {
-    return 'kartu-sosiometri';
-  }
   if (lower.includes('bdi') || lower.includes('laporan-bdi')) {
     return 'laporan-bdi';
   }
@@ -56,7 +53,6 @@ const ASSESSMENT_CANONICAL_FILENAMES: Record<string, string> = {
   'kecerdasan-majemuk': 'kecerdasan-majemuk.pdf',
   'minat-bakat': 'minat-bakat.pdf',
   'jenis-kepribadian': 'jenis-kepribadian.pdf',
-  'kartu-sosiometri': 'kartu-sosiometri.pdf',
   'laporan-bdi': 'laporan-bdi.pdf',
 };
 

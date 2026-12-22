@@ -6,7 +6,6 @@ import {
   Brain,
   Lightbulb,
   Award,
-  Users,
   CheckSquare,
   UserCheck,
   HeartHandshake,
@@ -38,8 +37,6 @@ function getAssessmentIcon(slug: string) {
       return <Award className="w-5 h-5 text-orange-500" />;
     case 'jenis-kepribadian':
       return <HeartHandshake className="w-5 h-5 text-pink-600" />;
-    case 'kartu-sosiometri':
-      return <Users className="w-5 h-5 text-indigo-600" />;
     case 'laporan-bdi':
       return <BookOpen className="w-5 h-5 text-cyan-600" />;
     default:

@@ -726,11 +726,10 @@ html_content = f"""<!DOCTYPE html>
           <span><span class="cb"></span>Biodata Siswa</span>
           <span><span class="cb"></span>Jenis Kepribadian</span>
           <span><span class="cb"></span>Gaya Belajar</span>
-          <span><span class="cb"></span>Kartu Sosiometri</span>
-          <span><span class="cb"></span>Kecerdasan Majemuk</span>
           <span><span class="cb"></span>Laporan BDI</span>
-          <span><span class="cb"></span>Minat Bakat</span>
+          <span><span class="cb"></span>Kecerdasan Majemuk</span>
           <span><span class="cb"></span><b>Rekap Nilai (Lembar Ini)</b></span>
+          <span><span class="cb"></span>Minat Bakat</span>
         </div>
       </div>
     </div>

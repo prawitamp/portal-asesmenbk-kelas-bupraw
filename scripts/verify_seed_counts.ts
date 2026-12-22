@@ -60,12 +60,12 @@ if (duplicates.length > 0) {
   console.log('✅ Tidak ada nama duplikat dalam kelas yang sama.');
 }
 
-console.log(`\n📋 Verifikasi 7 Jenis Asesmen Resmi:`);
-console.log(` - Total Jenis Asesmen: ${ASSESSMENT_TYPES_SEED.length} (Diharapkan: 7) ${ASSESSMENT_TYPES_SEED.length === 7 ? '✅' : '❌'}`);
+console.log(`\n📋 Verifikasi 6 Jenis Asesmen Resmi:`);
+console.log(` - Total Jenis Asesmen: ${ASSESSMENT_TYPES_SEED.length} (Diharapkan: 6) ${ASSESSMENT_TYPES_SEED.length === 6 ? '✅' : '❌'}`);
 ASSESSMENT_TYPES_SEED.forEach(t => {
   console.log(`   • [${t.sortOrder}] ${t.name} -> ${t.slug} (${t.filename})`);
 });
-if (ASSESSMENT_TYPES_SEED.length !== 7) hasError = true;
+if (ASSESSMENT_TYPES_SEED.length !== 6) hasError = true;
 
 // Check SQL migration file
 const sqlFilePath = path.join(__dirname, '../supabase/migrations/003_seed_students_246.sql');

@@ -12,7 +12,6 @@ export type AssessmentSlug =
   | 'kecerdasan-majemuk'
   | 'minat-bakat'
   | 'jenis-kepribadian'
-  | 'kartu-sosiometri'
   | 'laporan-bdi';
 
 export interface AssessmentItem {
