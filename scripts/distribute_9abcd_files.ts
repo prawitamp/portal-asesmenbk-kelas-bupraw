@@ -6,7 +6,7 @@ const xl: any[] = JSON.parse(fs.readFileSync('scripts/private/nis_siswa_smp7.jso
 const norm = (s: string) => s.toLowerCase().replace(/\.pdf$/i, '').replace(/[^a-z0-9]/g, '');
 const CATS: Record<string, string> = {
   BDI: 'bdi', Biodata: 'biodata', GayaBelajar: 'gaya-belajar', JenisKepribadian: 'jenis-kepribadian',
-  KecerdasanMajemuk: 'kecerdasan-majemuk', BakatMinat: 'minat-bakat', Sosiometri: 'sosiometri',
+  KecerdasanMajemuk: 'kecerdasan-majemuk', MinatBakat: 'minat-bakat', Sosiometri: 'sosiometri',
 };
 // Nama di file (lengkap) -> nama di database sekolah (terpotong)
 const ALIAS: Record<string, string> = {
@@ -36,7 +36,7 @@ for (const cls of ['9A', '9B', '9C', '9D']) {
     if (!fs.existsSync(catPath)) { problems.push(`folder hilang: ${catPath}`); continue; }
     for (const f of fs.readdirSync(catPath).filter(f => f.toLowerCase().endsWith('.pdf'))) {
       // nama file: "Nama Siswa-KATEGORI.pdf"
-      const raw = f.replace(/\.pdf$/i, '').replace(/-(BDI|Biodata|GayaBelajar|JenisKepribadian|KecerdasanMajemuk|BakatMinat|Sosiometri)$/i, '').trim();
+      const raw = f.replace(/\.pdf$/i, '').replace(/-(BDI|Biodata|GayaBelajar|JenisKepribadian|KecerdasanMajemuk|BakatMinat|MinatBakat|Sosiometri)$/i, '').trim();
       let target = lookup.get(norm(raw)) ?? lookup.get(norm(ALIAS[norm(raw)] || ''));
       if (!target) {
         const n = norm(raw);

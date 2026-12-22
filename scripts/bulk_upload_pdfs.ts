@@ -67,6 +67,10 @@ async function main() {
 
   const args = process.argv.slice(2);
   const isDryRun = args.includes('--dry-run');
+  const classesArg = args.find(a => a.startsWith('--classes='));
+  const classFilter = classesArg
+    ? new Set(classesArg.replace('--classes=', '').split(',').map(c => c.trim().toUpperCase()).filter(Boolean))
+    : null;
   const targetDir = args.find(a => !a.startsWith('--')) || 'Data Asesmen Siswa 7E 7F 9E 9F 9G 9H 2026-2027';
 
   const fullTargetDirPath = path.isAbsolute(targetDir) ? targetDir : path.join(process.cwd(), targetDir);
@@ -118,7 +122,7 @@ async function main() {
   }
 
   // 2. Scan folders
-  const classes = fs.readdirSync(fullTargetDirPath).filter(f => !f.startsWith('.'));
+  const classes = fs.readdirSync(fullTargetDirPath).filter(f => !f.startsWith('.') && (!classFilter || classFilter.has(f.toUpperCase())));
   let totalFoundFiles = 0;
   let totalSuccessUploads = 0;
   let totalErrors = 0;
