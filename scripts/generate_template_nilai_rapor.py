@@ -754,7 +754,7 @@ html_content = f"""<!DOCTYPE html>
   </div>
 
   <div class="doc-foot">
-    <span>Portal Hasil Asesmen BK — https://portal-asesmenbk.netlify.app/</span>
+    <span>Portal Hasil Asesmen BK — https://bk-karir.netlify.app/</span>
     <span>Bimbingan &amp; Konseling Kelas IX • SMPN 7 Kota Serang</span>
   </div>
 
